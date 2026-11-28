@@ -1,0 +1,159 @@
+.pageTop {
+  padding-block: var(--space-10) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.progressSummary {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.progressTrack {
+  width: 100%;
+  max-width: 18rem;
+  height: 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-strong);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--brand-primary);
+  transition: width 250ms ease;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.filterPill {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterPillActive {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.stageBlock {
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.moduleRows {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.moduleItem {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+@media (min-width: 768px) {
+  .moduleItem {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.lessonLayout {
+  padding-block: var(--space-8);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.lessonSection {
+  margin-top: var(--space-8);
+}
+
+.definitionBox {
+  border-left: 3px solid var(--brand-primary);
+  padding: var(--space-4) var(--space-5);
+  background: var(--brand-primary-soft);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.exampleBox {
+  border: 1px solid var(--accent-amber-border);
+  background: var(--accent-amber-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+.diagramGrid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 720px) {
+  .diagramGrid {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+
+.diagramNode {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.quizBox {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+.quizOption {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.quizOption:hover {
+  background: var(--bg-surface);
+}
+
+.quizOptionSelected {
+  border-color: var(--brand-primary);
+  box-shadow: inset 0 0 0 1px var(--brand-primary);
+}
