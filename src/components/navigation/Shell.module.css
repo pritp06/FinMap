@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 247, 242, 0.98);
+  background: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -10,16 +10,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
   min-height: 4rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--text-primary);
+  min-width: 0;
 }
 
 .brandMark {
@@ -32,11 +33,12 @@
   display: flex;
   flex-direction: column;
   line-height: 1.05;
+  min-width: 0;
 }
 
 .brandName {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -47,6 +49,12 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+@media (max-width: 390px) {
+  .brandTag {
+    display: none;
+  }
 }
 
 .navDesktop {
@@ -87,12 +95,14 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  flex-shrink: 0;
 }
 
 .searchTrigger {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 2.75rem;
   padding: 0.42rem 0.75rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -127,8 +137,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
@@ -142,9 +152,18 @@
 }
 
 .mobileDrawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 49;
   border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-strong);
   background: var(--bg-canvas);
-  padding: var(--space-4) 0 var(--space-5);
+  box-shadow: var(--shadow-elevated);
+  padding: var(--space-3) 0 var(--space-4);
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto;
 }
 
 @media (min-width: 900px) {
@@ -160,8 +179,10 @@
 }
 
 .mobileNavLink {
-  display: block;
-  padding: 0.65rem 0.75rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.85rem;
   text-decoration: none;
   font-weight: 600;
   color: var(--text-primary);
@@ -174,19 +195,31 @@
 }
 
 .footer {
-  margin-top: var(--space-16);
+  margin-top: var(--space-12);
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-surface);
-  padding: var(--space-10) 0 var(--space-8);
+  padding: var(--space-8) 0 var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    margin-top: var(--space-16);
+    padding: var(--space-10) 0 var(--space-8);
+  }
 }
 
 .footerGrid {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-6);
+}
+
+.footerGrid > * {
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
   .footerGrid {
+    gap: var(--space-8);
     grid-template-columns: 1.5fr 1fr 1fr;
   }
 }
@@ -202,6 +235,8 @@
 }
 
 .footerLinks a {
+  display: inline-block;
+  padding-block: 0.2rem;
   color: var(--text-secondary);
   text-decoration: none;
 }
@@ -231,12 +266,21 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 8vh var(--space-4) var(--space-4);
+  padding: max(4vh, 1rem) var(--space-3) var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .modalBackdrop {
+    padding: 8vh var(--space-4) var(--space-4);
+  }
 }
 
 .modalPanel {
   width: 100%;
   max-width: 38rem;
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -248,15 +292,17 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
 }
 
 .modalInput {
   flex: 1;
   border: 0;
   background: transparent;
-  font-size: var(--text-base);
+  font-size: 1rem;
+  min-height: 2.5rem;
   min-width: 0;
 }
 
@@ -266,8 +312,9 @@
 }
 
 .modalResults {
-  max-height: 55vh;
+  flex: 1;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: var(--space-2);
 }
 
@@ -301,6 +348,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--brand-primary);
+  flex-shrink: 0;
 }
 
 .resultSub {

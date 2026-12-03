@@ -14,6 +14,8 @@ export function GlobalSearchModal({ isOpen, onClose }: { isOpen: boolean; onClos
     if (!isOpen) {
       return;
     }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const timer = window.setTimeout(() => {
       inputRef.current?.focus();
     }, 20);
@@ -24,6 +26,7 @@ export function GlobalSearchModal({ isOpen, onClose }: { isOpen: boolean; onClos
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.clearTimeout(timer);
       window.removeEventListener('keydown', onKey);
     };

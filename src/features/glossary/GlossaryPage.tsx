@@ -98,13 +98,14 @@ export function GlossaryPage() {
           type="button"
           onClick={() => setSelectedLetter('ALL')}
           style={{
-            padding: '0.35rem 0.75rem',
+            minHeight: '2.5rem',
+            padding: '0.4rem 0.85rem',
             borderRadius: 'var(--radius-sm)',
             border: '1px solid var(--border-strong)',
             background: selectedLetter === 'ALL' ? 'var(--brand-primary)' : 'var(--bg-elevated)',
             color: selectedLetter === 'ALL' ? 'var(--text-inverse)' : 'var(--text-primary)',
             fontWeight: 600,
-            fontSize: '0.8rem',
+            fontSize: '0.82rem',
             cursor: 'pointer',
           }}
         >
@@ -120,8 +121,9 @@ export function GlossaryPage() {
               disabled={!hasTerms}
               onClick={() => setSelectedLetter(letter)}
               style={{
-                minWidth: '2.1rem',
-                padding: '0.35rem 0.5rem',
+                minWidth: '2.5rem',
+                minHeight: '2.5rem',
+                padding: '0.4rem 0.5rem',
                 borderRadius: 'var(--radius-sm)',
                 border: '1px solid var(--border-subtle)',
                 background: isActive
@@ -136,7 +138,7 @@ export function GlossaryPage() {
                     : 'var(--text-muted)',
                 opacity: hasTerms ? 1 : 0.45,
                 fontWeight: 600,
-                fontSize: '0.8rem',
+                fontSize: '0.82rem',
                 cursor: hasTerms ? 'pointer' : 'not-allowed',
               }}
             >
@@ -147,10 +149,30 @@ export function GlossaryPage() {
       </nav>
 
       {filteredTerms.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)' }}>
-          No glossary terms match &ldquo;{query}&rdquo;. Try clearing the letter filter or searching
-          a shorter keyword.
-        </p>
+        <div>
+          <p style={{ color: 'var(--text-muted)' }}>
+            No glossary terms match &ldquo;{query}&rdquo;. Try clearing the letter filter or
+            searching a shorter keyword.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setSelectedLetter('ALL');
+            }}
+            style={{
+              minHeight: '2.75rem',
+              padding: '0.5rem 1rem',
+              borderRadius: 'var(--radius-sm)',
+              border: '1px solid var(--border-strong)',
+              background: 'var(--bg-elevated)',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Reset filters
+          </button>
+        </div>
       ) : (
         <div style={{ display: 'grid', gap: '1rem' }}>
           {filteredTerms.map((item) => (

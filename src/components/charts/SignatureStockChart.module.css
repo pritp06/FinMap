@@ -2,8 +2,16 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
+  padding: var(--space-4);
   box-shadow: var(--shadow-subtle);
+  margin: 0;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .chartFrame {
+    padding: var(--space-5);
+  }
 }
 
 .chartHeader {
@@ -52,6 +60,7 @@
 
 .svgWrap {
   width: 100%;
+  aspect-ratio: 620 / 265;
   overflow: hidden;
 }
 

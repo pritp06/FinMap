@@ -61,8 +61,19 @@ export function CompoundInterestPage() {
             <input
               id="ci-principal"
               type="number"
+              inputMode="numeric"
               className={styles.fieldInput}
               value={principalRaw}
+              onChange={(e) => setPrincipalRaw(e.target.value)}
+            />
+            <input
+              type="range"
+              aria-label="Adjust starting principal slider"
+              min={1000}
+              max={1000000}
+              step={5000}
+              className={styles.rangeInput}
+              value={pVal.ok ? Math.min(1000000, pVal.value) : 100000}
               onChange={(e) => setPrincipalRaw(e.target.value)}
             />
             {!pVal.ok && <span className={styles.fieldError}>{pVal.error}</span>}

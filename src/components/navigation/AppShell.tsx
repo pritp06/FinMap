@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLearningProgress } from '../../hooks/useLearningProgress';
 import { TOTAL_LESSON_COUNT } from '../../content/stats';
 import { Icon } from '../common/Icon';
@@ -22,12 +22,20 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { progress, storageAvailable } = useLearningProgress();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
+        setMobileOpen(false);
         setSearchOpen(true);
+      } else if (event.key === 'Escape') {
+        setMobileOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -82,7 +90,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             <button
               type="button"
               className={styles.searchTrigger}
-              onClick={() => setSearchOpen(true)}
+              onClick={() => {
+                setMobileOpen(false);
+                setSearchOpen(true);
+              }}
               aria-label="Search lessons and glossary"
             >
               <Icon name="search" size={16} />

@@ -5,7 +5,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24,8 +25,8 @@ html {
 
 body {
   margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
 img,
@@ -42,10 +43,15 @@ textarea {
   color: inherit;
 }
 
+button {
+  touch-action: manipulation;
+}
+
 a {
   color: var(--brand-primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  overflow-wrap: break-word;
 }
 
 a:hover {
@@ -80,7 +86,7 @@ a:hover {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--space-5);
+  padding-inline: var(--space-4);
 }
 
 @media (min-width: 768px) {
@@ -91,6 +97,7 @@ a:hover {
 
 .reading-column {
   max-width: var(--reading-max);
+  min-width: 0;
 }
 
 .sr-only {
@@ -113,6 +120,8 @@ a:hover {
 
 .table-scroll {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border-subtle);

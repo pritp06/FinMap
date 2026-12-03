@@ -8,6 +8,8 @@ import { DataStatusBadge, EducationalNotice } from '../../components/common/Data
 import { GrowthComparisonChart } from '../../components/calculators/GrowthComparisonChart';
 import styles from './Tools.module.css';
 
+const MONTHLY_PRESETS = [2000, 5000, 10000, 25000];
+
 export function SipCalculatorPage() {
   useDocumentTitle('SIP Calculator');
   const [monthlyRaw, setMonthlyRaw] = useState('5000');
@@ -30,7 +32,7 @@ export function SipCalculatorPage() {
     : null;
 
   return (
-    <div className="container" style={{ paddingBlock: '2.5rem 4rem' }}>
+    <div className="container" style={{ paddingBlock: '2rem 3.5rem' }}>
       <Link to="/tools" style={{ fontSize: '0.85rem' }}>
         ← Back to Tools
       </Link>
@@ -54,6 +56,7 @@ export function SipCalculatorPage() {
             <input
               id="sip-monthly"
               type="number"
+              inputMode="numeric"
               min={100}
               max={1000000}
               step={500}
@@ -61,6 +64,30 @@ export function SipCalculatorPage() {
               value={monthlyRaw}
               onChange={(e) => setMonthlyRaw(e.target.value)}
             />
+            <input
+              type="range"
+              aria-label="Adjust monthly SIP slider"
+              min={500}
+              max={100000}
+              step={500}
+              className={styles.rangeInput}
+              value={monthlyVal.ok ? Math.min(100000, monthlyVal.value) : 5000}
+              onChange={(e) => setMonthlyRaw(e.target.value)}
+            />
+            <div className={styles.presetRow}>
+              {MONTHLY_PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  className={`${styles.presetBtn} ${
+                    monthlyVal.ok && monthlyVal.value === preset ? styles.presetBtnActive : ''
+                  }`}
+                  onClick={() => setMonthlyRaw(String(preset))}
+                >
+                  {formatInr(preset)}
+                </button>
+              ))}
+            </div>
             {!monthlyVal.ok && <span className={styles.fieldError}>{monthlyVal.error}</span>}
           </div>
 
@@ -71,11 +98,22 @@ export function SipCalculatorPage() {
             <input
               id="sip-years"
               type="number"
+              inputMode="numeric"
               min={1}
               max={40}
               step={1}
               className={styles.fieldInput}
               value={yearsRaw}
+              onChange={(e) => setYearsRaw(e.target.value)}
+            />
+            <input
+              type="range"
+              aria-label="Adjust investment horizon years slider"
+              min={1}
+              max={35}
+              step={1}
+              className={styles.rangeInput}
+              value={yearsVal.ok ? Math.min(35, yearsVal.value) : 10}
               onChange={(e) => setYearsRaw(e.target.value)}
             />
             {!yearsVal.ok && <span className={styles.fieldError}>{yearsVal.error}</span>}
@@ -88,11 +126,22 @@ export function SipCalculatorPage() {
             <input
               id="sip-rate"
               type="number"
+              inputMode="decimal"
               min={0}
               max={30}
               step={0.5}
               className={styles.fieldInput}
               value={rateRaw}
+              onChange={(e) => setRateRaw(e.target.value)}
+            />
+            <input
+              type="range"
+              aria-label="Adjust assumed annual return slider"
+              min={0}
+              max={24}
+              step={0.5}
+              className={styles.rangeInput}
+              value={rateVal.ok ? Math.min(24, rateVal.value) : 12}
               onChange={(e) => setRateRaw(e.target.value)}
             />
             <span className={styles.fieldHint}>

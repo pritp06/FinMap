@@ -78,7 +78,7 @@ export function QuizSessionPage() {
         <div
           role="tablist"
           aria-label="Revision mode"
-          style={{ display: 'flex', gap: '0.5rem', marginTop: '1.25rem' }}
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1.25rem' }}
         >
           <button
             type="button"

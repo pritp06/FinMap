@@ -78,8 +78,19 @@ export function IpoSimulatorPage() {
             <input
               id="ipo-lots"
               type="number"
+              inputMode="numeric"
               className={styles.fieldInput}
               value={lotsRaw}
+              onChange={(e) => setLotsRaw(e.target.value)}
+            />
+            <input
+              type="range"
+              aria-label="Adjust number of IPO lots slider"
+              min={1}
+              max={20}
+              step={1}
+              className={styles.rangeInput}
+              value={lVal.ok ? Math.min(20, lVal.value) : 2}
               onChange={(e) => setLotsRaw(e.target.value)}
             />
             {!lVal.ok && <span className={styles.fieldError}>{lVal.error}</span>}

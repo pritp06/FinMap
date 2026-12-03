@@ -217,6 +217,7 @@ export function VirtualTradingPage() {
             <input
               id="vt-qty"
               type="number"
+              inputMode="numeric"
               min="1"
               step="1"
               className={styles.fieldInput}

@@ -1,12 +1,22 @@
 .heroSection {
-  padding-block: var(--space-10) var(--space-12);
+  padding-block: var(--space-6) var(--space-8);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .heroSection {
+    padding-block: var(--space-10) var(--space-12);
+  }
 }
 
 .heroGrid {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-6);
   align-items: center;
+}
+
+.heroGrid > * {
+  min-width: 0;
 }
 
 @media (min-width: 960px) {
@@ -20,7 +30,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 
 .heroMeta {
@@ -28,20 +38,28 @@
   padding-top: var(--space-5);
   border-top: 1px solid var(--border-subtle);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .heroMeta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .metaStat {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .metaNumber {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-size: clamp(1.22rem, 2vw, 1.55rem);
   font-weight: 700;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .metaLabel {
@@ -50,8 +68,14 @@
 }
 
 .section {
-  padding-block: var(--space-12);
+  padding-block: var(--space-8);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-12);
+  }
 }
 
 .sectionHeader {
@@ -60,12 +84,22 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: var(--space-4);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .sectionHeader {
+    margin-bottom: var(--space-8);
+  }
 }
 
 .stagesList {
   display: grid;
   gap: var(--space-6);
+}
+
+.stagesList > * {
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -111,6 +145,10 @@
   gap: var(--space-8);
 }
 
+.exploreColumns > * {
+  min-width: 0;
+}
+
 @media (min-width: 820px) {
   .exploreColumns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -126,6 +164,7 @@
   border-top: 1px solid var(--border-subtle);
   text-decoration: none;
   color: inherit;
+  min-width: 0;
 }
 
 .featureRow:last-child {
@@ -140,5 +179,11 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: var(--space-5);
+  padding: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .dataDemoPanel {
+    padding: var(--space-5);
+  }
 }
